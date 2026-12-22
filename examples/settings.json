@@ -1,0 +1,6 @@
+{
+  "hours_per_period": 50,
+  "service_level_target": 0.8,
+  "answer_within_seconds": 60,
+  "shrinkage_pct": 30
+}
