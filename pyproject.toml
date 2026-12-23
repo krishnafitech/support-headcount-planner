@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "support-headcount-planner"
-version = "0.1.0"
+version = "0.2.0"
 description = "Find support agents needed per period with Erlang C and a shrinkage gross-up"
 readme = "README.md"
 license = {text = "MIT"}

@@ -60,6 +60,23 @@ def test_more_demand_never_needs_fewer_agents():
     assert not errors and agents == sorted(agents)
 
 
+def test_peak_factor_default_changes_nothing_and_peak_needs_more_agents():
+    rows = [{"period": "W1", "tickets": "4800", "avg_handle_minutes": "8"}]
+    flat, _ = plan_rows(rows, Settings(40, 0.8, 60, 30))
+    assert flat[0]["agents_on_queue"] == flat[0]["agents_on_queue_peak"] == 20
+    assert flat[0]["service_level_at_peak"] == flat[0]["service_level"]
+    peak, _ = plan_rows(rows, Settings(40, 0.8, 60, 30, peak_factor=1.6))
+    assert peak[0]["agents_on_queue"] == 20            # the average-based count is unchanged
+    assert peak[0]["peak_load_erlangs"] == 25.6
+    assert peak[0]["service_level_at_peak"] == 0.0     # 20 agents cannot carry 25.6 Erlangs
+    assert peak[0]["agents_on_queue_peak"] == 30 and peak[0]["agents_scheduled_peak"] == 43
+
+
+def test_peak_factor_below_one_is_rejected():
+    with pytest.raises(ValueError):
+        Settings.load(None, peak_factor=0.8)
+
+
 def test_bad_rows_are_reported():
     s = Settings(40, 0.8, 60, 30)
     planned, errors = plan_rows([{"period": "x", "tickets": "abc", "avg_handle_minutes": "5"},

@@ -13,6 +13,7 @@ For each period:
 - Service level = 1 - P(wait) x exp(-(agents - load) x target seconds / handle seconds).
 - The smallest agent count that meets the target, plus service level, average speed of answer and occupancy at that count.
 - Agents scheduled = agents on queue / (1 - shrinkage), rounded up. Shrinkage covers leave, training, meetings and breaks.
+- With a `peak_factor` above 1 (tickets in the busiest hour divided by tickets in an average hour), the same calculation is repeated on the busiest hour's load. The output shows the service level in the busiest hour if only the average-based count is on the queue, and the agents needed for that hour. Erlang C treats the whole period as one steady rate. Checked against a simulated queue, the average-based count met the target when tickets arrived evenly and missed it badly when they did not: with a busiest hour 1.6 times the average, 20 agents planned for 4,800 tickets a week answered 41 percent within 60 seconds against a target of 80 percent.
 
 ## Install
 
@@ -34,7 +35,7 @@ Settings can also be given on the command line, and these override the file: `--
 
 Demand CSV columns: `period, tickets, avg_handle_minutes`
 
-Settings JSON keys: `hours_per_period`, `service_level_target` (0 to 1), `answer_within_seconds`, `shrinkage_pct`, optional `max_agents`.
+Settings JSON keys: `hours_per_period`, `service_level_target` (0 to 1), `answer_within_seconds`, `shrinkage_pct`, optional `max_agents`, optional `peak_factor` (1 or more, default 1).
 
 The files in `examples/` are invented sample data.
 
