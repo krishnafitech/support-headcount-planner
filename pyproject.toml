@@ -7,7 +7,7 @@ name = "support-headcount-planner"
 version = "0.2.0"
 description = "Find support agents needed per period with Erlang C and a shrinkage gross-up"
 readme = "README.md"
-license = {text = "MIT"}
+license = {text = "Proprietary"}
 requires-python = ">=3.10"
 dependencies = []
 
